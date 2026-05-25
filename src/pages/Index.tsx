@@ -36,10 +36,10 @@ const Index = () => {
   }, []);
 
   const handleWaitlist = () => {
-    window.open('https://forms.gle/7vLLZ9yVadfcMNBq8', '_blank');
+    window.open('https://discord.gg/KdtyXXj8Mn', '_blank');
     toast({
       title: "thanks for your interest!",
-      description: "redirecting you to the registration form.",
+      description: "redirecting you to our discord.",
     });
   };
 
@@ -69,7 +69,7 @@ const Index = () => {
               onClick={handleWaitlist}
               className="bg-white hover:bg-gray-200 text-black font-bold py-2 px-6 rounded-none w-[200px] mx-auto"
             >
-              get on the 2026 waitlist
+              come build with us
             </Button>
           </div>
         </div>
@@ -144,16 +144,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-          <div className="flex items-center justify-center gap-3 mt-12 mb-8 stagger">
-            <img 
-              src="/lovable-uploads/232705e7-f412-480b-bcec-9cdceeafba01.png" 
-              alt="DLSU Animo Labs Logo"
-              className="w-8 h-8"
-            />
-            <p className="text-sm text-gray-400 font-mono">
-              hosted by DLSU Animo Labs.
-            </p>
-          </div>
     </div>
   );
 };
