@@ -23,7 +23,7 @@
   },
   "hero": {
     "heading": "Ditch the theories. Build a real startup in 3 months.",
-    "p": "The CCINNOV8 rebel camp in G101 or our very own Laxus house. One term and zero theories, just real startups. Cheating is encouraged, failing is expected, and any student can sit in.",
+    "p": "The CCINNOV8 rebel camp in G106 or our very own Laxus house. One term and zero theories, just real startups. Cheating is encouraged, failing is expected, and any student can sit in.",
     "primary": "Join the Discord now",
     "secondary": "Read letters",
     "reel": "Now Open (Batch 2026)"
@@ -105,7 +105,7 @@
   },
   "about": {
     "eyebrow": "Why risk a term?",
-    "heading": "Serious Misfits started as a wild CCINNOV8 class, now in G101 or our very own Laxus house, led by Bowei Gai: founder, investor, builder, dreamer behind the World Startup Report. We ditch dead theories so you can break stupid rules and build a real startup in one term.",
+    "heading": "Serious Misfits started as a wild CCINNOV8 class, now in G106 or our very own Laxus house, led by Bowei Gai: founder, investor, builder, dreamer behind the World Startup Report. We ditch dead theories so you can break stupid rules and build a real startup in one term.",
     "bold": "If you always succeed, your goals are too low.",
     "small": "Normal classes fill your head with theories and safe lectures that go nowhere. Here, we simulate building a real startup: cheat smart, challenge everything, fail fast, and battle for money and prizes.",
     "btn": "See what's inside"
@@ -153,7 +153,7 @@
       },
       {
         "q": "Where does this happen?",
-        "a": "We're hosted in either G101 or our very own Laxus house. Exact room or address? Ask on <a href=\"{link}\">Discord</a> before you get lost."
+        "a": "We're hosted in either G106 or our very own Laxus house. Exact room or address? Ask on <a href=\"{link}\">Discord</a> before you get lost."
       },
       {
         "q": "How many students get in each batch?",
@@ -163,7 +163,7 @@
   },
   "cta": {
     "heading": "Stop Studying. Start Building Now.",
-    "p": "Batch 2026 is open in G101 or our Laxus house. All schools welcome, sit-ins too. Come build something real.",
+    "p": "Batch 2026 is open in G106 or our Laxus house. All schools welcome, sit-ins too. Come build something real.",
     "btn": "join the discord now"
   },
   "footer": {
@@ -176,6 +176,6 @@
     "social": "Discord"
   },
   "menu": {
-    "address": "Hosted in either G101 or our very own Laxus house"
+    "address": "Hosted in either G106 or our very own Laxus house"
   }
 }
