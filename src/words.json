@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Serious Misfits | startup class for rebels",
+    "awayTitle": "Go study your slides then..."
+  },
+  "nav": {
+    "logo": "Serious Misfits",
+    "links": [
+      "Letters",
+      "About",
+      "The Term"
+    ],
+    "cta": "Join Discord",
+    "menuOpen": "Menu +",
+    "menuClose": "Close -",
+    "pages": [
+      "Home",
+      "Letters",
+      "About",
+      "The Term",
+      "Discord"
+    ]
+  },
+  "hero": {
+    "heading": "Ditch the theories. Build a real startup in 3 months.",
+    "p": "The CCINNOV8 rebel camp in G101 or our very own Laxus house. One term and zero theories, just real startups. Cheating is encouraged, failing is expected, and any student can sit in.",
+    "primary": "Join the Discord now",
+    "secondary": "Read letters",
+    "reel": "Now Open (Batch 2026)"
+  },
+  "partners": {
+    "label": "Open to students from all schools",
+    "items": [
+      "no theories",
+      "cheating allowed",
+      "sit-ins welcomed",
+      "batch 2026",
+      "learn to fail",
+      "money and prizes",
+      "break stupid rules",
+      "real startups"
+    ]
+  },
+  "work": {
+    "heading": "raw NOTES",
+    "inner": [
+      "Stop wasting your term on pure theory.",
+      "Unfiltered advice from 39 misfit graduates who survived three months of building."
+    ],
+    "cards": [
+      {
+        "title": "Be absolutely-fucking-crazy",
+        "tag": "MANTRA",
+        "meta": "Nº01",
+        "author": "Nelle Basilio"
+      },
+      {
+        "title": "Ignore all your other classes",
+        "tag": "ADVICE",
+        "meta": "Nº02",
+        "author": "Sherwin Yaun"
+      },
+      {
+        "title": "Fail fast",
+        "tag": "CREDO",
+        "meta": "Nº03",
+        "author": "Ysobella Torio"
+      },
+      {
+        "title": "You are what you consume",
+        "tag": "RECIPE",
+        "meta": "Nº04",
+        "author": "Andrew Pagulayan"
+      },
+      {
+        "title": "I don't code",
+        "tag": "CONFESSION",
+        "meta": "Nº05",
+        "author": "Sancho Go"
+      },
+      {
+        "title": "Need one win",
+        "tag": "TRUTH",
+        "meta": "Nº06",
+        "author": "Ji Chan"
+      }
+    ],
+    "cta": "See 39 letters"
+  },
+  "services": {
+    "stat": "3 months",
+    "statP": "Of breaking rules and shipping startups",
+    "aside": "Here’s what you actually do instead of memorizing dead slides: cheat smart and battle for prizes.",
+    "items": [
+      "Build",
+      "Cheat",
+      "Break rules"
+    ],
+    "cta": "See What Happens Inside"
+  },
+  "testimonials": {
+    "eyebrow": "hear from past misfits",
+    "heading": "Confessions",
+    "p": "Nobody writes polite reviews here. These are unfiltered words from real graduates who fought through one chaotic term and came out building real startups."
+  },
+  "about": {
+    "eyebrow": "Why risk a term?",
+    "heading": "Serious Misfits started as a wild CCINNOV8 class, now in G101 or our very own Laxus house, led by Bowei Gai: founder, investor, builder, dreamer behind the World Startup Report. We ditch dead theories so you can break stupid rules and build a real startup in one term.",
+    "bold": "If you always succeed, your goals are too low.",
+    "small": "Normal classes fill your head with theories and safe lectures that go nowhere. Here, we simulate building a real startup: cheat smart, challenge everything, fail fast, and battle for money and prizes.",
+    "btn": "See what's inside"
+  },
+  "feature": {
+    "eyebrow": "39 letters from real graduates",
+    "quote": "“NEVER. GIVE. UP.\n\nTake this class seriously and view it as a gateway to something greater. Believe in yourself and reach new heights in the span of a few MONTHS.”"
+  },
+  "faq": {
+    "p": "Still got questions? Or still wondering if you can actually survive one term?",
+    "btn": "Join Discord",
+    "heading": "Stuff You'll Probably Ask",
+    "items": [
+      {
+        "q": "How do I join Serious Misfits batch 2026?",
+        "a": "Hop into our community <a href=\"{link}\">Discord</a>. Batch 2026 is open right now. Show up, introduce yourself, and join the rule-breakers."
+      },
+      {
+        "q": "Can I join if I go to a different school or sit in?",
+        "a": "Yes. All students from all schools and sit-ins are welcomed. Slide into <a href=\"{link}\">Discord</a> and come build."
+      },
+      {
+        "q": "How much does it cost to join this class?",
+        "a": "Sit-ins are welcomed from any school. Bold enough to bring up money? Hop on <a href=\"{link}\">Discord</a> and ask us to our faces before your wallet starts sweating."
+      },
+      {
+        "q": "Wait, is cheating actually allowed and encouraged here?",
+        "a": "Yes, and it is actively encouraged. Work smart, not hard. Stop memorizing dead theories and start breaking stupid rules.<br><br>Think you can do better than the textbook? Good, we will back you up. You form teams, simulate building a real startup, fail fast without crying about it, and battle other teams for money and prizes. If you always succeed here, your goals are way too low."
+      },
+      {
+        "q": "Wait, who the hell is Bowei Gai?",
+        "a": "Your instructor: founder, investor, builder, dreamer, and the guy behind the World Startup Report. Graduates literally wrote \"Bowei is a crazy guy T_T\" and told future students to keep challenging him. You have been warned."
+      },
+      {
+        "q": "How long does the term take and what days do we actually meet?",
+        "a": "One fast-paced term, about three months to build a real startup. Think your schedule can survive us? Hop on <a href=\"{link}\">Discord</a> and ask for the days before you double-book."
+      },
+      {
+        "q": "Wait, what is CCINNOV8 even?",
+        "a": "It is an entrepreneurship course code, and Serious Misfits started as a wild new version of it. Less lecturing and zero boring theories, just building real startups. Past students say it beats normal CCINNOV8 by a mile."
+      },
+      {
+        "q": "Where do I actually ask questions or talk to you guys?",
+        "a": "Right inside our <a href=\"{link}\">Discord server</a>. No forms, no polite emails."
+      },
+      {
+        "q": "Where does this happen?",
+        "a": "We're hosted in either G101 or our very own Laxus house. Exact room or address? Ask on <a href=\"{link}\">Discord</a> before you get lost."
+      },
+      {
+        "q": "How many students get in each batch?",
+        "a": "Batch 2026 is open to all schools, and teams battle for money and prizes. Brave enough to count the competition? Grill us on <a href=\"{link}\">Discord</a>."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Stop Studying. Start Building Now.",
+    "p": "Batch 2026 is open in G101 or our Laxus house. All schools welcome, sit-ins too. Come build something real.",
+    "btn": "join the discord now"
+  },
+  "footer": {
+    "wordmark": [
+      "Serious",
+      "Misfits"
+    ],
+    "tagline": "Break stupid rules",
+    "email": "Join the Discord",
+    "social": "Discord"
+  },
+  "menu": {
+    "address": "Hosted in either G101 or our very own Laxus house"
+  }
+}

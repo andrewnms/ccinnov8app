@@ -1,0 +1,355 @@
+---
+import "../styles/tokens.css";
+import "../styles/home.css";
+import Btn from "../components/Btn.astro";
+import NavBtn from "../components/NavBtn.astro";
+import LinkStagger from "../components/LinkStagger.astro";
+import plus from "../assets/svg/plus.svg?raw";
+import minus from "../assets/svg/minus.svg?raw";
+import { discord, reel, batch, work, flipbook, services, bowei, moonshot, questions, fan, letterColors, pages, navHrefs } from "../data";
+import letters from "../letters.json";
+import { FONT_SET, fontPreloads } from "../fonts";
+import wordmark from "../wordmark.json";
+import { existsSync, readFileSync } from "node:fs";
+
+// The study wordmark is drawn from the reference's licensed font, so it only exists locally.
+const studyPath = "public/ref/wordmark-study.json";
+const studyMark = (FONT_SET === "study" || import.meta.env.DEV) && existsSync(studyPath)
+  ? JSON.parse(readFileSync(studyPath, "utf8")) : null;
+const markSets = [["free", wordmark.free], ...(studyMark ? [["study", studyMark]] : [])] as [string, { viewBox: string; d: string }[]][];
+import W from "../words.json";
+
+const slug = (name: string) => "letter-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const arrows = (dir: "start" | "end", glyph: string, mods: string[]) =>
+  mods.map((m) => ({ dir, glyph, cls: m }));
+---
+<!doctype html>
+<html lang="en" data-fonts={FONT_SET}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{W.meta.title}</title>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  {fontPreloads[FONT_SET].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  <script is:inline>
+    // ?fonts=study or ?fonts=free previews the other set without a rebuild.
+    const f = new URLSearchParams(location.search).get("fonts");
+    if (f === "study" || f === "free") document.documentElement.dataset.fonts = f;
+  </script>
+</head>
+<body data-navigation-status="is-closed" data-away-title={W.meta.awayTitle}>
+  <div class="preloader"></div>
+
+  <div class="menu">
+    <div class="menu-scrim"></div>
+    <div class="menu-card">
+      <ul class="menu-links">
+        {pages.map((href, i) => (
+          <li><a class="menu-link" href={href}><span class="t-display">{W.nav.pages[i]}</span></a></li>
+        ))}
+      </ul>
+      <div class="menu-bottom">
+        <address class="menu-bottom-left">
+          <LinkStagger href={discord} label={W.footer.email} class="link-h5" />
+          <div class="t-h5 t-condensed address">{W.menu.address}</div>
+        </address>
+        <div class="menu-bottom-right">
+          <LinkStagger href={discord} label={W.footer.social} class="link-h5" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-grid grid-12">
+      <a class="nav-home" href="#top" data-link-stagger>
+        <span class="nav-home-clip"><span class="nav-home-text t t-condensed" data-link-stagger-text>{W.nav.logo}</span></span>
+      </a>
+      <nav class="nav-links">
+        <ul>
+          {W.nav.links.map((label, i) => <li class="nav-li"><NavBtn href={navHrefs[i]} label={label} /></li>)}
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <div class="nav-cta-btn"><Btn href={discord} label={W.nav.cta} /></div>
+        <button class="menu-btn" data-menu-btn aria-label="Menu">
+          <span class="menu-btn-inner">
+            <span class="menu-btn-open t">{W.nav.menuOpen}</span>
+            <span class="menu-btn-close t">{W.nav.menuClose}</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-contain" data-hero-wrap>
+        <div class="hero-header">
+          <h1 class="hero-heading t-display" data-split-text>{W.hero.heading}</h1>
+          <div class="hero-reel">
+            <a class="hero-reel-box" href={discord} target="_blank" rel="noopener" aria-label={W.hero.reel} data-flipbook>
+              {reel.map((r) => <img class="cover" src={r.src} alt={r.alt} />)}
+              <div class="hero-reel-play sprite sprite-play"></div>
+            </a>
+            <p class="hero-reel-text t-small bold">{W.hero.reel}</p>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-content">
+            <p class="hero-p t-large" data-split-text>{W.hero.p}</p>
+            <div class="hero-btns">
+              <Btn href={discord} label={W.hero.primary} />
+              <NavBtn href="#letters" label={W.hero.secondary} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo" data-scroll-container data-start="top bottom" data-target-translate="125">
+        <img class="hero-photo-img r-16-9 skeleton" data-translate src={batch.src} alt={batch.alt} />
+      </div>
+      <div class="partners" data-logo-wall>
+        <p class="partners-p">{W.partners.label}</p>
+        <div class="partners-list">
+          {W.partners.items.map((word) => (
+            <div class="partners-item" data-logo-wall-item>
+              <div class="partners-logo" data-logo-wall-parent>
+                <div class="partners-logo-before"></div>
+                <div class="partners-logo-target" data-logo-wall-target>
+                  <span class="partners-word t-condensed">{word}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="letters" data-stacking-card>
+      <div class="work-header" data-scroll-container data-start="top bottom" data-target-translate="-125">
+        <h2 class="work-heading t-display" data-fit-text>{W.work.heading}</h2>
+        <div class="work-inner" data-translate>
+          <div class="work-spray sprite sprite-spray"></div>
+          <p class="work-inner-text t-h5 bold">{W.work.inner[0]}<br />{W.work.inner[1]}</p>
+        </div>
+      </div>
+      <div class="work-list">
+        {work.map((w, i) => (
+          <a class="work-card" href={`#${slug(W.work.cards[i].author)}`} aria-label={`${W.work.cards[i].title}: read ${W.work.cards[i].author}'s letter`}>
+            <div class="work-card-cover">
+              <div class="work-card-deco">
+                {["tl", "tr", "bl", "br"].map((c) => <span class={`work-card-dot is-${c}`} />)}
+              </div>
+              <div class="work-card-overlay"></div>
+              <div class="work-card-clip"><img class="r-3-2 skeleton" src={w.src} alt={w.alt} loading="lazy" /></div>
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title t-h5 t-condensed">{W.work.cards[i].title}</h3>
+              <div class="work-card-aside">
+                <div class="work-pill" style="--i: 0"><span class="t t-condensed">{W.work.cards[i].tag}</span></div>
+                <div class="work-pill is-dup" style="--i: 1"><span class="t t-condensed">{W.work.cards[i].meta}</span></div>
+                <div class="work-pill-arrow"><span class="t-condensed">→</span></div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="work-cta">
+        <a class="work-cta-link" href="#confessions" data-underline-hover>
+          <span class="work-cta-text">
+            <span class="work-cta-p t-display">{W.work.cta}</span>
+          </span>
+          <span class="arrows">
+            {arrows("start", "→", ["is-1", "is-2", ""]).map((a) => <span class={`arrow t-display ${a.cls}`} data-direction={a.dir} data-arrow>{a.glyph}</span>)}
+          </span>
+        </a>
+        <div class="work-flipbook" data-flipbook>
+          {flipbook.map((f) => <img class="r-3-2 skeleton" src={f.src} alt={f.alt} loading="lazy" />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="term" data-stacking-card>
+      <div class="services-header grid-12">
+        <div class="services-left">
+          <div class="services-stat t-display">{W.services.stat}</div>
+          <p class="services-left-p">{W.services.statP}</p>
+        </div>
+        <div class="services-aside">
+          <p class="services-aside-p t-h4 bold">{W.services.aside}</p>
+        </div>
+      </div>
+      <div class="services-list">
+        {services.map((s, i) => (
+          <div class="services-item grid-12">
+            <div class="services-index t-display">{String(i + 1).padStart(2, "0")}.</div>
+            <h2 class="services-title t-display">{W.services.items[i]}</h2>
+            <div class="services-cover"><img class="r-3-2 skeleton" src={s.src} alt={s.alt} loading="lazy" /></div>
+          </div>
+        ))}
+      </div>
+      <div class="services-bottom">
+        <a class="services-cta" href="#faq" data-underline-hover>
+          <span class="arrows is-services">
+            {arrows("start", "→", ["is-1", "is-2", ""]).map((a) => <span class={`arrow t-display ${a.cls}`} data-direction={a.dir} data-arrow>{a.glyph}</span>)}
+          </span>
+          <span class="services-cta-text t-display">{W.services.cta}</span>
+          <span class="arrows is-services">
+            {arrows("end", "←", ["", "is-3", "is-4"]).map((a) => <span class={`arrow t-display ${a.cls}`} data-direction={a.dir} data-arrow>{a.glyph}</span>)}
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="testimonials" id="confessions">
+      <div class="testimonials-header">
+        <div class="eyebrow t-label">{W.testimonials.eyebrow}</div>
+        <div class="testimonials-heading">
+          <h2 class="testimonials-heading-text t-display" data-fit-text>{W.testimonials.heading}</h2>
+          <div class="quote sprite sprite-quote"></div>
+          <div class="quote is-2 sprite sprite-quote"></div>
+        </div>
+        <p class="testimonials-p">{W.testimonials.p}</p>
+      </div>
+      <div class="confess" data-confess>
+        <div class="confess-track" data-confess-track>
+          {letters.map((l, i) => (
+            <article class="confess-card" id={slug(l.author)}>
+              <div class="testimonial-cover">
+                <div class:list={["confess-paper", { "is-long": l.quote.length > 260, "is-dark": i % letterColors.length === 3 }]} style={`--bg: ${letterColors[i % letterColors.length]}`}>
+                  <span class="confess-mark sprite sprite-quote" aria-hidden="true"></span>
+                  <p class="confess-text no-trim">{l.quote}</p>
+                </div>
+              </div>
+              <div class="testimonial-content">
+                <h3 class="testimonial-name t-condensed">{l.author}</h3>
+                <div class="testimonial-role t t-condensed">{l.role}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="confess-progress" aria-hidden="true">
+          <span class="confess-count t-condensed"><span data-confess-count>01</span> / {String(letters.length).padStart(2, "0")}</span>
+          <span class="confess-bar"><span data-confess-bar></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" data-stacking-card>
+      <div class="about-header">
+        <div class="eyebrow t-label">{W.about.eyebrow}</div>
+        <h2 class="about-heading t-h4 bold">{W.about.heading}</h2>
+      </div>
+      <div class="about-content">
+        <div class="about-cover"><img class="r-4-5 skeleton" src={bowei.src} alt={bowei.alt} loading="lazy" /></div>
+        <div class="about-aside">
+          <div class="about-aside-cover"><img class="r-3-2 skeleton" src={moonshot.src} alt={moonshot.alt} loading="lazy" /></div>
+          <p class="about-aside-p bold">{W.about.bold}</p>
+          <p class="about-aside-p t-small">{W.about.small}</p>
+          <Btn href="#faq" label={W.about.btn} variant="arrow" />
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="feature-top">
+        <div class="eyebrow t-label">{W.feature.eyebrow}</div>
+        <div class="feature-stars">
+          {[1, 2, 3, 4, 5].map(() => <img src="/art/face-96.webp" alt="" loading="lazy" />)}
+        </div>
+      </div>
+      <p class="feature-p t-h4 bold">{W.feature.quote}</p>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="faq-grid grid-12">
+        <div class="faq-left">
+          <img class="r-4-5 skeleton" src={questions.src} alt={questions.alt} loading="lazy" />
+          <p class="faq-p">{W.faq.p}</p>
+          <Btn href={discord} label={W.faq.btn} />
+        </div>
+        <div class="faq-aside">
+          <h2 class="faq-heading t-display">{W.faq.heading}</h2>
+          <div class="faq-list" data-accordion>
+            {W.faq.items.map((f) => (
+              <div class="faq-item" data-accordion-status="not-active">
+                <button class="faq-top" data-accordion-toggle>
+                  <span class="faq-q-wrap"><h3 class="faq-q bold no-trim">{f.q}</h3></span>
+                  <span class="faq-aside-ui">
+                    <span class="faq-state">
+                      <span class="faq-state-contain t-condensed">
+                        <span class="faq-state-close">close</span>
+                        <span class="faq-state-open">open</span>
+                      </span>
+                    </span>
+                    <span class="faq-icon">
+                      <span class="faq-icon-svg is-closed" set:html={plus} />
+                      <span class="faq-icon-svg is-open" set:html={minus} />
+                    </span>
+                  </span>
+                </button>
+                <div class="faq-bottom">
+                  <div class="faq-bottom-wrap">
+                    <div class="faq-bottom-contain">
+                      <p class="faq-a t-small" set:html={f.a.replaceAll("{link}", discord)} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-contain" data-momentum>
+        <div class="cta-content">
+          <div class="cta-heading">
+            <h2 class="cta-text t-display">{W.cta.heading}</h2>
+            <div class="blink sprite sprite-blink"></div>
+            <div class="blink is-2 sprite sprite-blink"></div>
+          </div>
+          <p class="cta-p">{W.cta.p}</p>
+          <Btn href={discord} label={W.cta.btn} variant="light" />
+        </div>
+        <div class="cta-fan">
+          <div class="cta-fan-list">
+            {fan.map((f) => (
+              <div class="cta-fan-card" data-momentum-element>
+                <img data-momentum-target src={f.src} alt={f.alt} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <ul class="footer-nav">
+        {pages.map((href, i) => <li><LinkStagger href={href} label={W.nav.pages[i]} class="link-h3" /></li>)}
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <div class="sr-only">{W.footer.wordmark.join(" ")}</div>
+      {markSets.map(([set, lines]) => (
+        <div class="footer-mark" data-mark={set} aria-hidden="true">
+          {lines.map((l, i) => (
+            <svg class="footer-line" viewBox={l.viewBox} preserveAspectRatio="none" style={`aspect-ratio: ${wordmark.boxes[i].w} / ${wordmark.boxes[i].h}`}>
+              <path d={l.d} fill="currentColor" />
+            </svg>
+          ))}
+        </div>
+      ))}
+      <div class="footer-tag sprite sprite-tag" role="img" aria-label={W.footer.tagline}></div>
+    </div>
+  </footer>
+
+  <script>
+    import "../scripts/main";
+  </script>
+</body>
+</html>

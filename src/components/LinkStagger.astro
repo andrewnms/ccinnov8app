@@ -1,0 +1,9 @@
+---
+// Text link whose letters roll up one by one on hover (the text-shadow is the copy that rolls in).
+interface Props { href: string; label: string; class?: string }
+const { href, label, class: cls } = Astro.props;
+const external = href.startsWith("http") || href.startsWith("mailto");
+---
+<a class:list={["roll-link t-condensed", cls]} href={href} data-link-stagger {...(external && !href.startsWith("mailto") ? { target: "_blank", rel: "noopener" } : {})}>
+  <span class="roll-link-text" data-link-stagger-text>{label}</span>
+</a>

@@ -1,0 +1,156 @@
+/* Serious Misfits. Layout studied from mammothmurals.com. */
+
+/* Two font sets, picked by <html data-fonts> (see src/fonts.ts, or add ?fonts=study to the URL).
+   "free" ships: Inter Tight + Anybody, both SIL Open Font License, self-hosted in public/fonts.
+   "study" is the reference's own Suisse Intl + Obviously from public/ref: local only, never deploy.
+   A face is only downloaded when the active set uses it. */
+@font-face { font-family: "Inter Tight"; src: url("/fonts/inter-tight.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Anybody is variable in width and weight. size-adjust makes its capitals as tall as Obviously's at the same font-size. */
+@font-face { font-family: "Anybody"; src: url("/fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; size-adjust: 111%; font-display: swap; }
+@font-face { font-family: "Suisse"; src: url("/ref/6882e6-suisseintl-medium-webm.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Suisse"; src: url("/ref/688058-suisseintl-semibold-webm.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Obviously"; src: url("/ref/6892c3-obviously-condensedblack.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root, [data-fonts="free"] {
+  --sans: "Inter Tight", Arial, sans-serif;
+  --display: "Anybody", Impact, sans-serif;
+  --display-stretch: 62%;
+  --display-weight: 850;
+  --tight: -.02em;
+  --display-tracking: 0em;
+}
+[data-fonts="study"] {
+  --sans: "Suisse", Arial, sans-serif;
+  --display: "Obviously", Arial, sans-serif;
+  --display-stretch: 100%;
+  --display-weight: 800;
+  --tight: -.03em;
+  --display-tracking: -.005em;
+}
+
+/* Every size is fluid between a 20rem and a 100rem wide window, like the reference. */
+:root {
+  --yellow: #ffd900;
+  --light: #fff6e5;
+  --black: #120011;
+  --blue: #47a0ff;
+
+  --text-xsmall: clamp(.75rem, .71875rem + .15625vw, .875rem);
+  --text-small: clamp(.875rem, .84375rem + .15625vw, 1rem);
+  --text-main: clamp(1rem, .96875rem + .15625vw, 1.125rem);
+  --text-large: clamp(1.125rem, 1.03125rem + .46875vw, 1.5rem);
+  --h6: clamp(1.125rem, .96875rem + .78125vw, 1.75rem);
+  --h5: clamp(1.775rem, 1.71875rem + .28125vw, 2rem);
+  --h4: clamp(2rem, 1.75rem + 1.25vw, 3rem);
+  --h3: clamp(3rem, 2.75rem + 1.25vw, 4rem);
+  --h2: clamp(3rem, 2.5rem + 2.5vw, 5rem);
+  --h1: clamp(3rem, 2.25rem + 3.75vw, 6rem);
+  --display-size: clamp(3.5rem, 1.5625rem + 9.6875vw, 11.25rem);
+
+  --space-1: clamp(.375rem, .34375rem + .15625vw, .5rem);
+  --space-2: clamp(.625rem, .59375rem + .15625vw, .75rem);
+  --space-3: clamp(.875rem, .84375rem + .15625vw, 1rem);
+  --space-4: clamp(1.25rem, 1.1875rem + .3125vw, 1.5rem);
+  --space-5: clamp(1.75rem, 1.6875rem + .3125vw, 2rem);
+  --space-6: clamp(2rem, 1.875rem + .625vw, 2.5rem);
+  --space-7: clamp(2.25rem, 2.0625rem + .9375vw, 3rem);
+  --space-8: clamp(2.5rem, 2.125rem + 1.875vw, 4rem);
+  --section-small: clamp(3rem, 2.5rem + 2.5vw, 5rem);
+  --section-main: clamp(4rem, 3.25rem + 3.75vw, 7rem);
+  --section-large: clamp(5.5rem, 4.375rem + 5.625vw, 10rem);
+  --page-top: clamp(7rem, 5.25rem + 8.75vw, 14rem);
+
+  --margin: clamp(1rem, .714286rem + 1.42857vw, 2rem);
+  --gutter: 1rem;
+  --radius: .25rem;
+
+  /* Column math against the parent's width: 12 columns, 1rem gutters. */
+  --col: calc((100% - 11 * var(--gutter)) / 12);
+  --cols-3: calc(var(--col) * 3 + 2 * var(--gutter));
+  --cols-4: calc(var(--col) * 4 + 3 * var(--gutter));
+  --cols-5: calc(var(--col) * 5 + 4 * var(--gutter));
+  --cols-6: calc(var(--col) * 6 + 5 * var(--gutter));
+  --cols-7: calc(var(--col) * 7 + 6 * var(--gutter));
+  --cols-8: calc(var(--col) * 8 + 7 * var(--gutter));
+  --cols-9: calc(var(--col) * 9 + 8 * var(--gutter));
+  --cols-11: calc(var(--col) * 11 + 10 * var(--gutter));
+
+  --ease-secondary: cubic-bezier(.31, .75, .22, 1);
+  --ease-expo-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-snap: cubic-bezier(.625, .05, 0, 1);
+  --fast: .45s;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--light); }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--text-main);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--tight);
+  color: var(--black);
+  background: var(--light);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6, p, address, ul { margin: 0; padding: 0; font: inherit; letter-spacing: inherit; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:not([class]) { text-decoration: underline; }
+img, video, svg { display: block; max-width: 100%; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+::selection { background: var(--black); color: var(--light); }
+
+/* Leading trim: cut the half-leading above and below each text block so boxes hug the letters. */
+:is(h1, h2, h3, h4, h5, h6, p, .t, .t-display, .t-h3, .t-h4, .t-h5, .t-large, .t-small, .t-label):not(.no-trim)::before,
+:is(h1, h2, h3, h4, h5, h6, p, .t, .t-display, .t-h3, .t-h4, .t-h5, .t-large, .t-small, .t-label):not(.no-trim)::after { content: ""; display: table; margin-bottom: calc(-.5lh + .4em); }
+.t-display, .t-h3, .t-h4, .t-h5, .t-large, .t-small, .t-label { display: flow-root; }
+
+.t-display { font-family: var(--display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: var(--display-size); line-height: .85; letter-spacing: var(--display-tracking); text-transform: uppercase; }
+.t-h3 { font-size: var(--h3); line-height: 1; letter-spacing: var(--tight); }
+.t-h4 { font-size: var(--h4); line-height: 1; letter-spacing: var(--tight); }
+.t-h5 { font-size: var(--h5); line-height: 1; letter-spacing: var(--tight); }
+.t-large { font-size: var(--text-large); line-height: 1.3; letter-spacing: var(--tight); }
+.t-small { font-size: var(--text-small); line-height: 1.3; letter-spacing: -.005em; }
+.t-label { font-size: var(--text-xsmall); line-height: 1.3; letter-spacing: -.005em; font-weight: 600; text-transform: uppercase; }
+.t-condensed { font-family: var(--display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking); text-transform: uppercase; }
+.bold { font-weight: 600; }
+
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.skeleton { background: color-mix(in lab, currentColor 10%, transparent); }
+.r-16-9 { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.r-3-2 { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.r-4-5 { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Hand-drawn art: a 4-frame sprite sheet stepped at 8 fps so the lines boil like stop-motion. */
+.sprite {
+  --w: 400px; --h: 100px;
+  width: calc(var(--w) / 4);
+  height: var(--h);
+  background: var(--url) 0 0 / var(--w) var(--h) no-repeat;
+  animation: boil .5s steps(4, end) infinite;
+  pointer-events: none;
+}
+@keyframes boil { to { background-position: calc(-1 * var(--w)) 0; } }
+.sprite-spray { --url: url("/art/sprite-stroke.webp"); --w: 4808px; --h: 585px; }
+.sprite-quote { --url: url("/art/sprite-quote.webp"); --w: 580px; --h: 145px; }
+.sprite-blink { --url: url("/art/sprite-burst.webp"); --w: 1440px; --h: 400px; }
+.sprite-play { --url: url("/art/sprite-face.webp"); --w: 1104px; --h: 276px; }
+.sprite-tag { --url: url("/art/sprite-tag.webp"); --w: 4800px; --h: 675px; }
+
+@keyframes wiggle { from { transform: rotate(.5deg); } to { transform: rotate(-.5deg); } }
+
+.stagger-char { display: inline-block; transform: translateZ(0); }
+[data-fit-text] { overflow: hidden; white-space: nowrap; }
+[data-hero-wrap] { visibility: hidden; opacity: 0; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite { animation: none; }
+}

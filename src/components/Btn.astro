@@ -1,0 +1,19 @@
+---
+// Dark pill with a little framed cover; on hover the face shrinks away and a copy flips up from below.
+import arrow from "../assets/svg/btn-arrow.svg?raw";
+interface Props { href: string; label: string; variant?: "base" | "arrow" | "light" }
+const { href, label, variant = "base" } = Astro.props;
+const external = href.startsWith("http");
+---
+<a class={`btn btn--${variant}`} href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+  {[false, true].map((dup) => (
+    <span class:list={["btn-face", { "is-dup": dup }]} aria-hidden={dup ? "true" : undefined}>
+      <span class="btn-cover">
+        {variant === "arrow"
+          ? <span class="btn-arrow" set:html={arrow} />
+          : <img src="/art/face-96.webp" alt="" loading="lazy" />}
+      </span>
+      <span class="btn-text t-label">{label}</span>
+    </span>
+  ))}
+</a>
