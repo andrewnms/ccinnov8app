@@ -1,15 +1,15 @@
 /* Serious Misfits. Layout studied from mammothmurals.com. */
 
-/* Two font sets, picked by <html data-fonts> (see src/fonts.ts, or add ?fonts=study to the URL).
-   "free" ships: Inter Tight + Anybody, both SIL Open Font License, self-hosted in public/fonts.
-   "study" is the reference's own Suisse Intl + Obviously from public/ref: local only, never deploy.
+/* Two font sets, picked by <html data-fonts> (see src/fonts.ts, or add ?fonts=free to the URL).
+   "study" ships: Suisse Intl + Obviously, self-hosted in public/fonts.
+   "free" is the fallback: Inter Tight + Anybody, both SIL Open Font License, also in public/fonts.
    A face is only downloaded when the active set uses it. */
 @font-face { font-family: "Inter Tight"; src: url("/fonts/inter-tight.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 /* Anybody is variable in width and weight. size-adjust makes its capitals as tall as Obviously's at the same font-size. */
 @font-face { font-family: "Anybody"; src: url("/fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; size-adjust: 111%; font-display: swap; }
-@font-face { font-family: "Suisse"; src: url("/ref/6882e6-suisseintl-medium-webm.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Suisse"; src: url("/ref/688058-suisseintl-semibold-webm.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Obviously"; src: url("/ref/6892c3-obviously-condensedblack.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Suisse"; src: url("/fonts/suisse-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Suisse"; src: url("/fonts/suisse-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Obviously"; src: url("/fonts/obviously-condensedblack.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root, [data-fonts="free"] {
   --sans: "Inter Tight", Arial, sans-serif;
