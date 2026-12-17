@@ -39,7 +39,7 @@ const arrows = (dir: "start" | "end", glyph: string, mods: string[]) =>
   </script>
 </head>
 <body data-navigation-status="is-closed" data-away-title={W.meta.awayTitle}>
-  <div class="preloader"></div>
+  <div class="preloader"><div class="preloader-bar"></div></div>
 
   <div class="menu">
     <div class="menu-scrim"></div>
@@ -90,7 +90,7 @@ const arrows = (dir: "start" | "end", glyph: string, mods: string[]) =>
           <h1 class="hero-heading t-display" data-split-text>{W.hero.heading}</h1>
           <div class="hero-reel">
             <a class="hero-reel-box" href={discord} target="_blank" rel="noopener" aria-label={W.hero.reel} data-flipbook>
-              {reel.map((r) => <img class="cover" src={r.src} alt={r.alt} />)}
+              {reel.map((r, i) => <img class="cover" src={r.src} alt={r.alt} fetchpriority={i ? "low" : "high"} />)}
               <div class="hero-reel-play sprite sprite-play"></div>
             </a>
             <p class="hero-reel-text t-small bold">{W.hero.reel}</p>
@@ -107,7 +107,7 @@ const arrows = (dir: "start" | "end", glyph: string, mods: string[]) =>
         </div>
       </div>
       <div class="hero-photo" data-scroll-container data-start="top bottom" data-target-translate="125">
-        <img class="hero-photo-img r-16-9 skeleton" data-translate src={batch.src} alt={batch.alt} />
+        <img class="hero-photo-img r-16-9 skeleton" data-translate src={batch.src} srcset={`${batch.small} 1200w, ${batch.src} 2400w`} sizes="100vw" fetchpriority="high" alt={batch.alt} />
       </div>
       <div class="partners" data-logo-wall>
         <p class="partners-p">{W.partners.label}</p>

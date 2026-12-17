@@ -14,6 +14,7 @@ export const reel = [
 
 export const batch = {
   src: "/photos/batch-wide.webp",
+  small: "/photos/batch-1200.webp",
   alt: "A big group of students in green La Salle Misfits shirts posing together",
 };
 

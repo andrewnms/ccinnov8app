@@ -43,8 +43,18 @@ fitText();
 let fitTimer = 0;
 addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = window.setTimeout(fitText, 150); });
 
-// Preloader out, then the hero writes itself in line by line.
-document.fonts.ready.then(() => {
+// Preloader fills as fonts and above-the-fold pictures land, then the hero
+// writes itself in. Capped at 3s from page open so slow mobile data never waits on a picture.
+function heroReady() {
+  const bar = $(".preloader-bar");
+  const imgs = $$<HTMLImageElement>(".hero-photo-img, .hero-reel-box img:first-of-type");
+  const waits = [document.fonts.ready, ...imgs.map((img) => img.decode().catch(() => {}))];
+  let done = 0;
+  for (const w of waits) w.then(() => { if (bar) bar.style.transform = `scaleX(${++done / waits.length})`; });
+  return Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, Math.max(0, 3000 - performance.now())))]);
+}
+
+heroReady().then(() => {
   fitText();
   ScrollTrigger.refresh();
   gsap.set("[data-hero-wrap]", { autoAlpha: 1 });

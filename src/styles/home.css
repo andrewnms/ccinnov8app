@@ -73,7 +73,10 @@
 
 /* ---------- Preloader, menu, nav ---------- */
 
-.preloader { position: fixed; inset: 0; z-index: 9999; background: var(--black); height: 100svh; }
+/* ponytail: CSS timeout hides it even if the script never runs. */
+.preloader { position: fixed; inset: 0; z-index: 9999; background: var(--black); height: 100svh; animation: preloader-giveup 0s 4s forwards; }
+.preloader-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s ease-out; }
+@keyframes preloader-giveup { to { visibility: hidden; } }
 
 .menu { display: none; }
 .nav {
